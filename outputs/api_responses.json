@@ -1,0 +1,2257 @@
+{
+  "1. Flow details": {
+    "request": {
+      "method": "POST",
+      "url": "http://127.0.0.1:4200/api/flows/filter",
+      "body": {
+        "flows": {
+          "name": {
+            "any_": [
+              "hotel-booking-data-pipeline"
+            ]
+          }
+        }
+      }
+    },
+    "status_code": 200,
+    "response": [
+      {
+        "id": "9e99f291-df68-451f-810d-3e4b18b8c980",
+        "created": "2026-11-25T19:27:12.319224Z",
+        "updated": "2026-11-25T19:27:12.319234Z",
+        "name": "hotel-booking-data-pipeline",
+        "tags": [],
+        "labels": {}
+      }
+    ]
+  },
+  "2. Deployment details": {
+    "request": {
+      "method": "POST",
+      "url": "http://127.0.0.1:4200/api/deployments/filter",
+      "body": {
+        "flows": {
+          "id": {
+            "any_": [
+              "9e99f291-df68-451f-810d-3e4b18b8c980"
+            ]
+          }
+        }
+      }
+    },
+    "status_code": 200,
+    "response": [
+      {
+        "id": "8fc68784-f6f8-4dbe-8034-181dbe624846",
+        "created": "2026-11-25T19:27:28.931516Z",
+        "updated": "2026-11-25T19:27:28.926441Z",
+        "name": "hotel-eda-every-2-min",
+        "version": "34ea2d2e37bf9afc2423c95b6b3b2838",
+        "description": "Pre-processing + EDA on the hotel booking dataset, every 2 minutes",
+        "flow_id": "9e99f291-df68-451f-810d-3e4b18b8c980",
+        "paused": false,
+        "schedules": [
+          {
+            "id": "d1fd2547-9e3e-4faf-9df5-c389f242804d",
+            "created": "2026-11-25T19:27:28.949327Z",
+            "updated": "2026-11-25T19:27:28.949364Z",
+            "deployment_id": "8fc68784-f6f8-4dbe-8034-181dbe624846",
+            "schedule": {
+              "interval": 120.0,
+              "anchor_date": "2026-11-25T19:27:28.922772Z",
+              "timezone": "UTC"
+            },
+            "active": true,
+            "max_scheduled_runs": null,
+            "parameters": {},
+            "slug": null
+          }
+        ],
+        "concurrency_limit": null,
+        "global_concurrency_limit": null,
+        "concurrency_options": null,
+        "job_variables": {},
+        "parameters": {},
+        "tags": [
+          "assignment-1",
+          "dataops"
+        ],
+        "labels": {
+          "prefect.flow.id": "9e99f291-df68-451f-810d-3e4b18b8c980"
+        },
+        "work_queue_name": null,
+        "work_queue_id": null,
+        "last_polled": "2026-11-25T19:31:30.484885Z",
+        "parameter_openapi_schema": {
+          "title": "Parameters",
+          "type": "object",
+          "properties": {}
+        },
+        "path": ".",
+        "pull_steps": [],
+        "entrypoint": "pipeline.py:hotel_booking_pipeline",
+        "storage_document_id": null,
+        "infrastructure_document_id": null,
+        "created_by": null,
+        "updated_by": null,
+        "work_pool_name": null,
+        "status": "READY",
+        "enforce_parameter_schema": true
+      }
+    ]
+  },
+  "3. Recent flow runs": {
+    "request": {
+      "method": "POST",
+      "url": "http://127.0.0.1:4200/api/flow_runs/filter",
+      "body": {
+        "flows": {
+          "id": {
+            "any_": [
+              "9e99f291-df68-451f-810d-3e4b18b8c980"
+            ]
+          }
+        },
+        "flow_runs": {
+          "state": {
+            "type": {
+              "any_": [
+                "COMPLETED",
+                "FAILED",
+                "CRASHED"
+              ]
+            }
+          }
+        },
+        "sort": "START_TIME_DESC",
+        "limit": 5
+      }
+    },
+    "status_code": 200,
+    "response": [
+      {
+        "id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "created": "2026-11-25T19:27:30.441461Z",
+        "updated": "2026-11-25T19:29:38.272000Z",
+        "name": "classic-cobra",
+        "flow_id": "9e99f291-df68-451f-810d-3e4b18b8c980",
+        "state_id": "01a2142f-5dda-7c40-b9e7-3232c78e77e7",
+        "deployment_id": "8fc68784-f6f8-4dbe-8034-181dbe624846",
+        "deployment_version": "34ea2d2e37bf9afc2423c95b6b3b2838",
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "flow_version": "34ea2d2e37bf9afc2423c95b6b3b2838",
+        "parameters": {},
+        "idempotency_key": "scheduled 8fc68784-f6f8-4dbe-8034-181dbe624846 d1fd2547-9e3e-4faf-9df5-c389f242804d 2026-11-25 19:29:28.922772+00:00",
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": 0,
+          "retry_delay": 0,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [
+          "auto-scheduled",
+          "assignment-1",
+          "dataops"
+        ],
+        "labels": {
+          "prefect.flow.id": "9e99f291-df68-451f-810d-3e4b18b8c980",
+          "prefect.deployment.id": "8fc68784-f6f8-4dbe-8034-181dbe624846"
+        },
+        "parent_task_run_id": null,
+        "state_type": "COMPLETED",
+        "state_name": "Completed",
+        "run_count": 1,
+        "expected_start_time": "2026-11-25T19:29:28.922772Z",
+        "next_scheduled_start_time": null,
+        "start_time": "2026-11-25T19:29:28.708249Z",
+        "end_time": "2026-11-25T19:29:38.266431Z",
+        "total_run_time": 9.558182,
+        "estimated_run_time": 9.558182,
+        "estimated_start_time_delta": 0.0,
+        "auto_scheduled": true,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": {
+          "id": "d1fd2547-9e3e-4faf-9df5-c389f242804d",
+          "type": "SCHEDULE",
+          "display_value": "IntervalSchedule"
+        },
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "01a2142f-5dda-7c40-b9e7-3232c78e77e7",
+          "type": "COMPLETED",
+          "name": "Completed",
+          "timestamp": "2026-11-25T19:29:38.266431Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": null,
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": true,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": "e472e770-cf0f-496b-bab1-a76662874305",
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        },
+        "job_variables": {}
+      },
+      {
+        "id": "d2285676-9d2d-41d5-b660-9573001e73af",
+        "created": "2026-11-25T19:27:12.328549Z",
+        "updated": "2026-11-25T19:27:20.927000Z",
+        "name": "benevolent-peccary",
+        "flow_id": "9e99f291-df68-451f-810d-3e4b18b8c980",
+        "state_id": "01a2142d-4557-7105-9c97-3c703578f6f0",
+        "deployment_id": null,
+        "deployment_version": null,
+        "work_queue_id": null,
+        "work_queue_name": null,
+        "flow_version": "28ddeea088af67e35288d72c1dbbf8ce",
+        "parameters": {},
+        "idempotency_key": null,
+        "context": {},
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": 0,
+          "retry_delay": 0,
+          "pause_keys": [],
+          "resuming": false,
+          "retry_type": null
+        },
+        "tags": [],
+        "labels": {
+          "prefect.flow.id": "9e99f291-df68-451f-810d-3e4b18b8c980"
+        },
+        "parent_task_run_id": null,
+        "state_type": "COMPLETED",
+        "state_name": "Completed",
+        "run_count": 1,
+        "expected_start_time": "2026-11-25T19:27:12.328306Z",
+        "next_scheduled_start_time": null,
+        "start_time": "2026-11-25T19:27:12.367364Z",
+        "end_time": "2026-11-25T19:27:20.919259Z",
+        "total_run_time": 8.551895,
+        "estimated_run_time": 8.551895,
+        "estimated_start_time_delta": 0.039058,
+        "auto_scheduled": false,
+        "infrastructure_document_id": null,
+        "infrastructure_pid": null,
+        "created_by": null,
+        "work_pool_id": null,
+        "work_pool_name": null,
+        "state": {
+          "id": "01a2142d-4557-7105-9c97-3c703578f6f0",
+          "type": "COMPLETED",
+          "name": "Completed",
+          "timestamp": "2026-11-25T19:27:20.919259Z",
+          "message": null,
+          "data": null,
+          "state_details": {
+            "flow_run_id": "d2285676-9d2d-41d5-b660-9573001e73af",
+            "task_run_id": null,
+            "child_flow_run_id": null,
+            "scheduled_time": null,
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": null,
+            "untrackable_result": true,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": "94ca7a0b-8e3e-42c4-a1d9-bca153087605",
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        },
+        "job_variables": {}
+      }
+    ]
+  },
+  "4. Flow run count": {
+    "request": {
+      "method": "POST",
+      "url": "http://127.0.0.1:4200/api/flow_runs/count",
+      "body": {
+        "flows": {
+          "id": {
+            "any_": [
+              "9e99f291-df68-451f-810d-3e4b18b8c980"
+            ]
+          }
+        }
+      }
+    },
+    "status_code": 200,
+    "response": 33
+  },
+  "4b. Completed run count": {
+    "request": {
+      "method": "POST",
+      "url": "http://127.0.0.1:4200/api/flow_runs/count",
+      "body": {
+        "flows": {
+          "id": {
+            "any_": [
+              "9e99f291-df68-451f-810d-3e4b18b8c980"
+            ]
+          }
+        },
+        "flow_runs": {
+          "state": {
+            "type": {
+              "any_": [
+                "COMPLETED"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "status_code": 200,
+    "response": 2
+  },
+  "5. Task runs of latest flow run": {
+    "request": {
+      "method": "POST",
+      "url": "http://127.0.0.1:4200/api/task_runs/filter",
+      "body": {
+        "flow_runs": {
+          "id": {
+            "any_": [
+              "01a2142d-6a82-796f-bc53-28304a158a8a"
+            ]
+          }
+        },
+        "sort": "EXPECTED_START_TIME_ASC",
+        "limit": 50
+      }
+    },
+    "status_code": 200,
+    "response": [
+      {
+        "id": "01a2142f-38d7-7ddd-989a-f8fec75af2ca",
+        "created": "2026-11-25T19:29:28.835082Z",
+        "updated": "2026-11-25T19:29:29.265948Z",
+        "name": "1.2 Ingest data-920",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_key": "ingest_data-d27cdf0e",
+        "dynamic_key": "920993d8-471a-4ba2-adc2-f6bf9056f225",
+        "cache_key": null,
+        "cache_expiration": null,
+        "task_version": null,
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": 2,
+          "retry_delay": 10,
+          "retry_jitter_factor": null
+        },
+        "tags": [],
+        "labels": {},
+        "state_id": "01a2142f-3a97-7646-8841-6cb703f4767a",
+        "task_inputs": {},
+        "state_type": "COMPLETED",
+        "state_name": "Completed",
+        "run_count": 1,
+        "flow_run_run_count": 1,
+        "expected_start_time": "2026-11-25T19:29:28.791675Z",
+        "next_scheduled_start_time": null,
+        "start_time": "2026-11-25T19:29:28.793321Z",
+        "end_time": "2026-11-25T19:29:29.239831Z",
+        "total_run_time": 0.44651,
+        "estimated_run_time": 0.44651,
+        "estimated_start_time_delta": 0.001646,
+        "state": {
+          "id": "01a2142f-3a97-7646-8841-6cb703f4767a",
+          "type": "COMPLETED",
+          "name": "Completed",
+          "timestamp": "2026-11-25T19:29:29.239831Z",
+          "message": "",
+          "data": null,
+          "state_details": {
+            "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+            "task_run_id": "01a2142f-38d7-7ddd-989a-f8fec75af2ca",
+            "child_flow_run_id": null,
+            "scheduled_time": null,
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": false,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        }
+      },
+      {
+        "id": "01a2142f-3a9a-7919-872a-8c3c83c0e486",
+        "created": "2026-11-25T19:29:29.330712Z",
+        "updated": "2026-11-25T19:29:29.570703Z",
+        "name": "1.3a Summary statistics-862",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_key": "summary_statistics-38050658",
+        "dynamic_key": "8627d51c-c89f-47fd-9219-8176e26a46a0",
+        "cache_key": null,
+        "cache_expiration": null,
+        "task_version": null,
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": 0,
+          "retry_delay": 0,
+          "retry_jitter_factor": null
+        },
+        "tags": [],
+        "labels": {},
+        "state_id": "01a2142f-3bb5-7a58-b711-51621049c01f",
+        "task_inputs": {
+          "df": [
+            {
+              "input_type": "task_run",
+              "id": "01a2142f-38d7-7ddd-989a-f8fec75af2ca"
+            }
+          ]
+        },
+        "state_type": "COMPLETED",
+        "state_name": "Completed",
+        "run_count": 1,
+        "flow_run_run_count": 1,
+        "expected_start_time": "2026-11-25T19:29:29.242476Z",
+        "next_scheduled_start_time": null,
+        "start_time": "2026-11-25T19:29:29.243107Z",
+        "end_time": "2026-11-25T19:29:29.525890Z",
+        "total_run_time": 0.282783,
+        "estimated_run_time": 0.282783,
+        "estimated_start_time_delta": 0.000631,
+        "state": {
+          "id": "01a2142f-3bb5-7a58-b711-51621049c01f",
+          "type": "COMPLETED",
+          "name": "Completed",
+          "timestamp": "2026-11-25T19:29:29.525890Z",
+          "message": "",
+          "data": null,
+          "state_details": {
+            "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+            "task_run_id": "01a2142f-3a9a-7919-872a-8c3c83c0e486",
+            "child_flow_run_id": null,
+            "scheduled_time": null,
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": false,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        }
+      },
+      {
+        "id": "01a2142f-3bb7-7009-a407-61f8674e923d",
+        "created": "2026-11-25T19:29:29.573609Z",
+        "updated": "2026-11-25T19:29:29.702775Z",
+        "name": "1.3b Data types-8c0",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_key": "display_data_types-52624ed3",
+        "dynamic_key": "8c0d1df5-2bd1-4dae-96f4-dd6d6915b8c2",
+        "cache_key": null,
+        "cache_expiration": null,
+        "task_version": null,
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": 0,
+          "retry_delay": 0,
+          "retry_jitter_factor": null
+        },
+        "tags": [],
+        "labels": {},
+        "state_id": "01a2142f-3c4d-74a4-90b1-b16ac96eaa76",
+        "task_inputs": {
+          "df": [
+            {
+              "input_type": "task_run",
+              "id": "01a2142f-38d7-7ddd-989a-f8fec75af2ca"
+            }
+          ]
+        },
+        "state_type": "COMPLETED",
+        "state_name": "Completed",
+        "run_count": 1,
+        "flow_run_run_count": 1,
+        "expected_start_time": "2026-11-25T19:29:29.527480Z",
+        "next_scheduled_start_time": null,
+        "start_time": "2026-11-25T19:29:29.528123Z",
+        "end_time": "2026-11-25T19:29:29.677440Z",
+        "total_run_time": 0.149317,
+        "estimated_run_time": 0.149317,
+        "estimated_start_time_delta": 0.000643,
+        "state": {
+          "id": "01a2142f-3c4d-74a4-90b1-b16ac96eaa76",
+          "type": "COMPLETED",
+          "name": "Completed",
+          "timestamp": "2026-11-25T19:29:29.677440Z",
+          "message": "",
+          "data": null,
+          "state_details": {
+            "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+            "task_run_id": "01a2142f-3bb7-7009-a407-61f8674e923d",
+            "child_flow_run_id": null,
+            "scheduled_time": null,
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": false,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        }
+      },
+      {
+        "id": "01a2142f-3c4e-76e8-9cbd-b9771373205a",
+        "created": "2026-11-25T19:29:29.710303Z",
+        "updated": "2026-11-25T19:29:29.890674Z",
+        "name": "1.3c Missing value check-904",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_key": "check_missing_values-1ce9b1b0",
+        "dynamic_key": "90470152-6c55-4cf8-bc5c-2d9672764406",
+        "cache_key": null,
+        "cache_expiration": null,
+        "task_version": null,
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": 0,
+          "retry_delay": 0,
+          "retry_jitter_factor": null
+        },
+        "tags": [],
+        "labels": {},
+        "state_id": "01a2142f-3cf2-7a76-8e16-70a78a6e397e",
+        "task_inputs": {
+          "df": [
+            {
+              "input_type": "task_run",
+              "id": "01a2142f-38d7-7ddd-989a-f8fec75af2ca"
+            }
+          ]
+        },
+        "state_type": "COMPLETED",
+        "state_name": "Completed",
+        "run_count": 1,
+        "flow_run_run_count": 1,
+        "expected_start_time": "2026-11-25T19:29:29.679130Z",
+        "next_scheduled_start_time": null,
+        "start_time": "2026-11-25T19:29:29.679787Z",
+        "end_time": "2026-11-25T19:29:29.842197Z",
+        "total_run_time": 0.16241,
+        "estimated_run_time": 0.16241,
+        "estimated_start_time_delta": 0.000657,
+        "state": {
+          "id": "01a2142f-3cf2-7a76-8e16-70a78a6e397e",
+          "type": "COMPLETED",
+          "name": "Completed",
+          "timestamp": "2026-11-25T19:29:29.842197Z",
+          "message": "",
+          "data": null,
+          "state_details": {
+            "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+            "task_run_id": "01a2142f-3c4e-76e8-9cbd-b9771373205a",
+            "child_flow_run_id": null,
+            "scheduled_time": null,
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": false,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        }
+      },
+      {
+        "id": "01a2142f-3cf3-7771-915b-4d7f6d54b809",
+        "created": "2026-11-25T19:29:29.896783Z",
+        "updated": "2026-11-25T19:29:30.314155Z",
+        "name": "1.3d Impute missing values-e7c",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_key": "impute_missing-7d06e7f5",
+        "dynamic_key": "e7cd0ff0-33d3-4ce2-8d51-475a06ae0318",
+        "cache_key": null,
+        "cache_expiration": null,
+        "task_version": null,
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": 0,
+          "retry_delay": 0,
+          "retry_jitter_factor": null
+        },
+        "tags": [],
+        "labels": {},
+        "state_id": "01a2142f-3e60-7b4d-8278-327c13c4eaf5",
+        "task_inputs": {
+          "df": [
+            {
+              "input_type": "task_run",
+              "id": "01a2142f-38d7-7ddd-989a-f8fec75af2ca"
+            }
+          ]
+        },
+        "state_type": "COMPLETED",
+        "state_name": "Completed",
+        "run_count": 1,
+        "flow_run_run_count": 1,
+        "expected_start_time": "2026-11-25T19:29:29.843706Z",
+        "next_scheduled_start_time": null,
+        "start_time": "2026-11-25T19:29:29.844179Z",
+        "end_time": "2026-11-25T19:29:30.208512Z",
+        "total_run_time": 0.364333,
+        "estimated_run_time": 0.364333,
+        "estimated_start_time_delta": 0.000473,
+        "state": {
+          "id": "01a2142f-3e60-7b4d-8278-327c13c4eaf5",
+          "type": "COMPLETED",
+          "name": "Completed",
+          "timestamp": "2026-11-25T19:29:30.208512Z",
+          "message": "",
+          "data": null,
+          "state_details": {
+            "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+            "task_run_id": "01a2142f-3cf3-7771-915b-4d7f6d54b809",
+            "child_flow_run_id": null,
+            "scheduled_time": null,
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": false,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        }
+      },
+      {
+        "id": "01a2142f-3e61-7a39-bc46-f8e46f65929a",
+        "created": "2026-11-25T19:29:30.329222Z",
+        "updated": "2026-11-25T19:29:32.605807Z",
+        "name": "1.3e Normalize numeric features-564",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_key": "normalize_data-06d04ecd",
+        "dynamic_key": "564f03b6-5314-4ce3-8c8a-217ae5daaa9d",
+        "cache_key": null,
+        "cache_expiration": null,
+        "task_version": null,
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": 0,
+          "retry_delay": 0,
+          "retry_jitter_factor": null
+        },
+        "tags": [],
+        "labels": {},
+        "state_id": "01a2142f-4767-7023-80e3-cb0a3e1ef700",
+        "task_inputs": {
+          "df": [
+            {
+              "input_type": "task_run",
+              "id": "01a2142f-3cf3-7771-915b-4d7f6d54b809"
+            }
+          ]
+        },
+        "state_type": "COMPLETED",
+        "state_name": "Completed",
+        "run_count": 1,
+        "flow_run_run_count": 1,
+        "expected_start_time": "2026-11-25T19:29:30.209804Z",
+        "next_scheduled_start_time": null,
+        "start_time": "2026-11-25T19:29:30.210268Z",
+        "end_time": "2026-11-25T19:29:32.520086Z",
+        "total_run_time": 2.309818,
+        "estimated_run_time": 2.309818,
+        "estimated_start_time_delta": 0.000464,
+        "state": {
+          "id": "01a2142f-4767-7023-80e3-cb0a3e1ef700",
+          "type": "COMPLETED",
+          "name": "Completed",
+          "timestamp": "2026-11-25T19:29:32.520086Z",
+          "message": "",
+          "data": null,
+          "state_details": {
+            "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+            "task_run_id": "01a2142f-3e61-7a39-bc46-f8e46f65929a",
+            "child_flow_run_id": null,
+            "scheduled_time": null,
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": false,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        }
+      },
+      {
+        "id": "01a2142f-476a-7b86-84ad-1b0a3241197e",
+        "created": "2026-11-25T19:29:32.613670Z",
+        "updated": "2026-11-25T19:29:32.937933Z",
+        "name": "1.4a Correlation analysis-11b",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_key": "correlation_analysis-4871b1c2",
+        "dynamic_key": "11b6e517-b07e-40fe-b7c9-55964c6c45a7",
+        "cache_key": null,
+        "cache_expiration": null,
+        "task_version": null,
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": 0,
+          "retry_delay": 0,
+          "retry_jitter_factor": null
+        },
+        "tags": [],
+        "labels": {},
+        "state_id": "01a2142f-48ee-7e59-a63f-d95cdc4dc391",
+        "task_inputs": {
+          "df": [
+            {
+              "input_type": "task_run",
+              "id": "01a2142f-3cf3-7771-915b-4d7f6d54b809"
+            }
+          ]
+        },
+        "state_type": "COMPLETED",
+        "state_name": "Completed",
+        "run_count": 1,
+        "flow_run_run_count": 1,
+        "expected_start_time": "2026-11-25T19:29:32.522574Z",
+        "next_scheduled_start_time": null,
+        "start_time": "2026-11-25T19:29:32.523359Z",
+        "end_time": "2026-11-25T19:29:32.910882Z",
+        "total_run_time": 0.387523,
+        "estimated_run_time": 0.387523,
+        "estimated_start_time_delta": 0.000785,
+        "state": {
+          "id": "01a2142f-48ee-7e59-a63f-d95cdc4dc391",
+          "type": "COMPLETED",
+          "name": "Completed",
+          "timestamp": "2026-11-25T19:29:32.910882Z",
+          "message": "",
+          "data": null,
+          "state_details": {
+            "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+            "task_run_id": "01a2142f-476a-7b86-84ad-1b0a3241197e",
+            "child_flow_run_id": null,
+            "scheduled_time": null,
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": false,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        }
+      },
+      {
+        "id": "01a2142f-48f0-7c43-a7db-dbd73268c666",
+        "created": "2026-11-25T19:29:32.955002Z",
+        "updated": "2026-11-25T19:29:33.096494Z",
+        "name": "1.4b Binning-af7",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_key": "binning-69140abb",
+        "dynamic_key": "af7b2342-7e4d-45db-88a6-32025fc412f7",
+        "cache_key": null,
+        "cache_expiration": null,
+        "task_version": null,
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": 0,
+          "retry_delay": 0,
+          "retry_jitter_factor": null
+        },
+        "tags": [],
+        "labels": {},
+        "state_id": "01a2142f-497a-7846-a369-de8aa3d034f2",
+        "task_inputs": {
+          "df": [
+            {
+              "input_type": "task_run",
+              "id": "01a2142f-3cf3-7771-915b-4d7f6d54b809"
+            }
+          ]
+        },
+        "state_type": "COMPLETED",
+        "state_name": "Completed",
+        "run_count": 1,
+        "flow_run_run_count": 1,
+        "expected_start_time": "2026-11-25T19:29:32.912579Z",
+        "next_scheduled_start_time": null,
+        "start_time": "2026-11-25T19:29:32.913073Z",
+        "end_time": "2026-11-25T19:29:33.050398Z",
+        "total_run_time": 0.137325,
+        "estimated_run_time": 0.137325,
+        "estimated_start_time_delta": 0.000494,
+        "state": {
+          "id": "01a2142f-497a-7846-a369-de8aa3d034f2",
+          "type": "COMPLETED",
+          "name": "Completed",
+          "timestamp": "2026-11-25T19:29:33.050398Z",
+          "message": "",
+          "data": null,
+          "state_details": {
+            "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+            "task_run_id": "01a2142f-48f0-7c43-a7db-dbd73268c666",
+            "child_flow_run_id": null,
+            "scheduled_time": null,
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": false,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        }
+      },
+      {
+        "id": "01a2142f-497b-76d8-9afe-df31c7d7a1d9",
+        "created": "2026-11-25T19:29:33.102807Z",
+        "updated": "2026-11-25T19:29:33.367325Z",
+        "name": "1.4c Encoding-928",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_key": "encode_features-d4d96a38",
+        "dynamic_key": "9281dadc-0824-4a4e-b63d-ab3ddf2fec2c",
+        "cache_key": null,
+        "cache_expiration": null,
+        "task_version": null,
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": 0,
+          "retry_delay": 0,
+          "retry_jitter_factor": null
+        },
+        "tags": [],
+        "labels": {},
+        "state_id": "01a2142f-4a98-7e80-bfe8-af8ec64215a2",
+        "task_inputs": {
+          "df": [
+            {
+              "input_type": "task_run",
+              "id": "01a2142f-3cf3-7771-915b-4d7f6d54b809"
+            }
+          ]
+        },
+        "state_type": "COMPLETED",
+        "state_name": "Completed",
+        "run_count": 1,
+        "flow_run_run_count": 1,
+        "expected_start_time": "2026-11-25T19:29:33.051709Z",
+        "next_scheduled_start_time": null,
+        "start_time": "2026-11-25T19:29:33.052238Z",
+        "end_time": "2026-11-25T19:29:33.336365Z",
+        "total_run_time": 0.284127,
+        "estimated_run_time": 0.284127,
+        "estimated_start_time_delta": 0.000529,
+        "state": {
+          "id": "01a2142f-4a98-7e80-bfe8-af8ec64215a2",
+          "type": "COMPLETED",
+          "name": "Completed",
+          "timestamp": "2026-11-25T19:29:33.336365Z",
+          "message": "",
+          "data": null,
+          "state_details": {
+            "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+            "task_run_id": "01a2142f-497b-76d8-9afe-df31c7d7a1d9",
+            "child_flow_run_id": null,
+            "scheduled_time": null,
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": false,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        }
+      },
+      {
+        "id": "01a2142f-4a99-7ab5-b2e9-7f9bb305a401",
+        "created": "2026-11-25T19:29:33.376919Z",
+        "updated": "2026-11-25T19:29:35.749271Z",
+        "name": "1.4d Feature importance-e04",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_key": "feature_importance-c550acde",
+        "dynamic_key": "e04f4543-3e72-4597-8ce0-2e6736bf95b3",
+        "cache_key": null,
+        "cache_expiration": null,
+        "task_version": null,
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": 0,
+          "retry_delay": 0,
+          "retry_jitter_factor": null
+        },
+        "tags": [],
+        "labels": {},
+        "state_id": "01a2142f-53c5-702b-81b3-748c719fce75",
+        "task_inputs": {
+          "encoded": [
+            {
+              "input_type": "task_run",
+              "id": "01a2142f-497b-76d8-9afe-df31c7d7a1d9"
+            }
+          ]
+        },
+        "state_type": "COMPLETED",
+        "state_name": "Completed",
+        "run_count": 1,
+        "flow_run_run_count": 1,
+        "expected_start_time": "2026-11-25T19:29:33.337681Z",
+        "next_scheduled_start_time": null,
+        "start_time": "2026-11-25T19:29:33.338176Z",
+        "end_time": "2026-11-25T19:29:35.685275Z",
+        "total_run_time": 2.347099,
+        "estimated_run_time": 2.347099,
+        "estimated_start_time_delta": 0.000495,
+        "state": {
+          "id": "01a2142f-53c5-702b-81b3-748c719fce75",
+          "type": "COMPLETED",
+          "name": "Completed",
+          "timestamp": "2026-11-25T19:29:35.685275Z",
+          "message": "",
+          "data": null,
+          "state_details": {
+            "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+            "task_run_id": "01a2142f-4a99-7ab5-b2e9-7f9bb305a401",
+            "child_flow_run_id": null,
+            "scheduled_time": null,
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": false,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        }
+      },
+      {
+        "id": "01a2142f-53c6-702a-b7b8-cf76f60e0e1e",
+        "created": "2026-11-25T19:29:35.763270Z",
+        "updated": "2026-11-25T19:29:38.075281Z",
+        "name": "1.4e Visualisations-772",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_key": "visualize-14770ce4",
+        "dynamic_key": "772dd0b1-a290-45d4-94f3-c636569dcc23",
+        "cache_key": null,
+        "cache_expiration": null,
+        "task_version": null,
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": 0,
+          "retry_delay": 0,
+          "retry_jitter_factor": null
+        },
+        "tags": [],
+        "labels": {},
+        "state_id": "01a2142f-5cfe-735f-890d-7cdc2db11000",
+        "task_inputs": {
+          "df": [
+            {
+              "input_type": "task_run",
+              "id": "01a2142f-3cf3-7771-915b-4d7f6d54b809"
+            }
+          ],
+          "corr": [
+            {
+              "input_type": "task_run",
+              "id": "01a2142f-476a-7b86-84ad-1b0a3241197e"
+            }
+          ],
+          "binned": [
+            {
+              "input_type": "task_run",
+              "id": "01a2142f-48f0-7c43-a7db-dbd73268c666"
+            }
+          ],
+          "importance": [
+            {
+              "input_type": "task_run",
+              "id": "01a2142f-4a99-7ab5-b2e9-7f9bb305a401"
+            }
+          ]
+        },
+        "state_type": "COMPLETED",
+        "state_name": "Completed",
+        "run_count": 1,
+        "flow_run_run_count": 1,
+        "expected_start_time": "2026-11-25T19:29:35.686771Z",
+        "next_scheduled_start_time": null,
+        "start_time": "2026-11-25T19:29:35.687378Z",
+        "end_time": "2026-11-25T19:29:38.046426Z",
+        "total_run_time": 2.359048,
+        "estimated_run_time": 2.359048,
+        "estimated_start_time_delta": 0.000607,
+        "state": {
+          "id": "01a2142f-5cfe-735f-890d-7cdc2db11000",
+          "type": "COMPLETED",
+          "name": "Completed",
+          "timestamp": "2026-11-25T19:29:38.046426Z",
+          "message": "",
+          "data": null,
+          "state_details": {
+            "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+            "task_run_id": "01a2142f-53c6-702a-b7b8-cf76f60e0e1e",
+            "child_flow_run_id": null,
+            "scheduled_time": null,
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": false,
+            "untrackable_result": false,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        }
+      },
+      {
+        "id": "01a2142f-5d00-7a4e-bea9-18c5a2c14492",
+        "created": "2026-11-25T19:29:38.103069Z",
+        "updated": "2026-11-25T19:29:38.254746Z",
+        "name": "Publish run report-ba1",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_key": "publish_report-540dc00f",
+        "dynamic_key": "ba10b0fc-7572-475a-8469-72330b3db82f",
+        "cache_key": null,
+        "cache_expiration": null,
+        "task_version": null,
+        "empirical_policy": {
+          "max_retries": 0,
+          "retry_delay_seconds": 0.0,
+          "retries": 0,
+          "retry_delay": 0,
+          "retry_jitter_factor": null
+        },
+        "tags": [],
+        "labels": {},
+        "state_id": "01a2142f-5dc6-70a4-965c-42d5d5604ebe",
+        "task_inputs": {
+          "raw": [
+            {
+              "input_type": "task_run",
+              "id": "01a2142f-38d7-7ddd-989a-f8fec75af2ca"
+            }
+          ],
+          "missing": [
+            {
+              "input_type": "task_run",
+              "id": "01a2142f-3c4e-76e8-9cbd-b9771373205a"
+            }
+          ],
+          "corr": [
+            {
+              "input_type": "task_run",
+              "id": "01a2142f-476a-7b86-84ad-1b0a3241197e"
+            }
+          ],
+          "binned": [
+            {
+              "input_type": "task_run",
+              "id": "01a2142f-48f0-7c43-a7db-dbd73268c666"
+            }
+          ],
+          "importance": [
+            {
+              "input_type": "task_run",
+              "id": "01a2142f-4a99-7ab5-b2e9-7f9bb305a401"
+            }
+          ],
+          "plots": [
+            {
+              "input_type": "task_run",
+              "id": "01a2142f-53c6-702a-b7b8-cf76f60e0e1e"
+            }
+          ],
+          "seconds": []
+        },
+        "state_type": "COMPLETED",
+        "state_name": "Completed",
+        "run_count": 1,
+        "flow_run_run_count": 1,
+        "expected_start_time": "2026-11-25T19:29:38.048384Z",
+        "next_scheduled_start_time": null,
+        "start_time": "2026-11-25T19:29:38.049099Z",
+        "end_time": "2026-11-25T19:29:38.246140Z",
+        "total_run_time": 0.197041,
+        "estimated_run_time": 0.197041,
+        "estimated_start_time_delta": 0.000715,
+        "state": {
+          "id": "01a2142f-5dc6-70a4-965c-42d5d5604ebe",
+          "type": "COMPLETED",
+          "name": "Completed",
+          "timestamp": "2026-11-25T19:29:38.246140Z",
+          "message": "",
+          "data": null,
+          "state_details": {
+            "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+            "task_run_id": "01a2142f-5d00-7a4e-bea9-18c5a2c14492",
+            "child_flow_run_id": null,
+            "scheduled_time": null,
+            "cache_key": null,
+            "cache_expiration": null,
+            "deferred": false,
+            "untrackable_result": true,
+            "pause_timeout": null,
+            "pause_reschedule": false,
+            "pause_key": null,
+            "run_input_keyset": null,
+            "refresh_cache": null,
+            "retriable": null,
+            "transition_id": null,
+            "task_parameters_id": null,
+            "traceparent": null,
+            "deployment_concurrency_lease_id": null
+          }
+        }
+      }
+    ]
+  },
+  "6. Logs of latest flow run": {
+    "request": {
+      "method": "POST",
+      "url": "http://127.0.0.1:4200/api/logs/filter",
+      "body": {
+        "logs": {
+          "flow_run_id": {
+            "any_": [
+              "01a2142d-6a82-796f-bc53-28304a158a8a"
+            ]
+          }
+        },
+        "sort": "TIMESTAMP_ASC",
+        "limit": 200
+      }
+    },
+    "status_code": 200,
+    "response": [
+      {
+        "id": "01a2142f-4090-748f-99a1-df5822a338ce",
+        "created": "2026-11-25T19:29:30.776897Z",
+        "updated": "2026-11-25T19:29:30.776913Z",
+        "name": "prefect.flow_runs",
+        "level": 20,
+        "message": "Beginning flow run 'classic-cobra' for flow 'hotel-booking-data-pipeline'",
+        "timestamp": "2026-11-25T19:29:28.737511Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": null,
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-7215-95ba-1be152a50825",
+        "created": "2026-11-25T19:29:30.776915Z",
+        "updated": "2026-11-25T19:29:30.776917Z",
+        "name": "prefect.flow_runs",
+        "level": 20,
+        "message": "===== Pipeline started =====",
+        "timestamp": "2026-11-25T19:29:28.754241Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": null,
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-7143-b2de-594dbc1e5f14",
+        "created": "2026-11-25T19:29:30.776919Z",
+        "updated": "2026-11-25T19:29:30.776920Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Ingested 119390 rows x 32 columns from hotel_bookings.csv",
+        "timestamp": "2026-11-25T19:29:29.236242Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-38d7-7ddd-989a-f8fec75af2ca",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-7e26-b49b-7fa95e28d27b",
+        "created": "2026-11-25T19:29:30.776921Z",
+        "updated": "2026-11-25T19:29:30.776923Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Target 'is_canceled' - cancellation rate: 37.04%",
+        "timestamp": "2026-11-25T19:29:29.238046Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-38d7-7ddd-989a-f8fec75af2ca",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-79c9-8ca3-7f091b4d4591",
+        "created": "2026-11-25T19:29:30.776924Z",
+        "updated": "2026-11-25T19:29:30.776925Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Finished in state Completed()",
+        "timestamp": "2026-11-25T19:29:29.240610Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-38d7-7ddd-989a-f8fec75af2ca",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-761a-b3e7-976ec6e3c61d",
+        "created": "2026-11-25T19:29:30.776926Z",
+        "updated": "2026-11-25T19:29:30.776928Z",
+        "name": "prefect.flow_runs",
+        "level": 20,
+        "message": "----- Stage 1.3: Pre-processing -----",
+        "timestamp": "2026-11-25T19:29:29.241412Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": null,
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-7571-895e-0fcd89c30968",
+        "created": "2026-11-25T19:29:30.776929Z",
+        "updated": "2026-11-25T19:29:30.776930Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Summary statistics (numeric columns):\n                       feature    count    mean    std     min     25%     50%    75%    max\n                   is_canceled 119390.0    0.37   0.48    0.00    0.00    0.00    1.0    1.0\n                     lead_time 119390.0  104.01 106.86    0.00   18.00   69.00  160.0  737.0\n             arrival_date_year 119390.0 2016.16   0.71 2015.00 2016.00 2016.00 2017.0 2017.0\n      arrival_date_week_number 119390.0   27.17  13.61    1.00   16.00   28.00   38.0   53.0\n     arrival_date_day_of_month 119390.0   15.80   8.78    1.00    8.00   16.00   23.0   31.0\n       stays_in_weekend_nights 119390.0    0.93   1.00    0.00    0.00    1.00    2.0   19.0\n          stays_in_week_nights 119390.0    2.50   1.91    0.00    1.00    2.00    3.0   50.0\n                        adults 119390.0    1.86   0.58    0.00    2.00    2.00    2.0   55.0\n                      children 119386.0    0.10   0.40    0.00    0.00    0.00    0.0   10.0\n                        babies 119390.0    0.01   0.10    0.00    0.00    0.00    0.0   10.0\n             is_repeated_guest 119390.0    0.03   0.18    0.00    0.00    0.00    0.0    1.0\n        previous_cancellations 119390.0    0.09   0.84    0.00    0.00    0.00    0.0   26.0\nprevious_bookings_not_canceled 119390.0    0.14   1.50    0.00    0.00    0.00    0.0   72.0\n               booking_changes 119390.0    0.22   0.65    0.00    0.00    0.00    0.0   21.0\n                         agent 103050.0   86.69 110.77    1.00    9.00   14.00  229.0  535.0\n                       company   6797.0  189.27 131.66    6.00   62.00  179.00  270.0  543.0\n          days_in_waiting_list 119390.0    2.32  17.59    0.00    0.00    0.00    0.0  391.0\n                           adr 119390.0  101.83  50.54   -6.38   69.29   94.58  126.0 5400.0\n   required_car_parking_spaces 119390.0    0.06   0.25    0.00    0.00    0.00    0.0    8.0\n     total_of_special_requests 119390.0    0.57   0.79    0.00    0.00    0.00    1.0    5.0",
+        "timestamp": "2026-11-25T19:29:29.502700Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-3a9a-7919-872a-8c3c83c0e486",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-7396-8d5c-9e855164a0fd",
+        "created": "2026-11-25T19:29:30.776932Z",
+        "updated": "2026-11-25T19:29:30.776933Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Finished in state Completed()",
+        "timestamp": "2026-11-25T19:29:29.526385Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-3a9a-7919-872a-8c3c83c0e486",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-7be1-a613-5b3e34aea403",
+        "created": "2026-11-25T19:29:30.776934Z",
+        "updated": "2026-11-25T19:29:30.776936Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Data types: 20 numeric, 12 categorical/text columns",
+        "timestamp": "2026-11-25T19:29:29.660779Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-3bb7-7009-a407-61f8674e923d",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-731b-94ff-ab11d6b34c1d",
+        "created": "2026-11-25T19:29:30.776937Z",
+        "updated": "2026-11-25T19:29:30.776938Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "\n                       feature   dtype  unique_values\n                         hotel     str              2\n                   is_canceled   int64              2\n                     lead_time   int64            479\n             arrival_date_year   int64              3\n            arrival_date_month     str             12\n      arrival_date_week_number   int64             53\n     arrival_date_day_of_month   int64             31\n       stays_in_weekend_nights   int64             17\n          stays_in_week_nights   int64             35\n                        adults   int64             14\n                      children float64              5\n                        babies   int64              5\n                          meal     str              5\n                       country     str            177\n                market_segment     str              8\n          distribution_channel     str              5\n             is_repeated_guest   int64              2\n        previous_cancellations   int64             15\nprevious_bookings_not_canceled   int64             73\n            reserved_room_type     str             10\n            assigned_room_type     str             12\n               booking_changes   int64             21\n                  deposit_type     str              3\n                         agent float64            333\n                       company float64            352\n          days_in_waiting_list   int64            128\n                 customer_type     str              4\n                           adr float64           8879\n   required_car_parking_spaces   int64              5\n     total_of_special_requests   int64              6\n            reservation_status     str              3\n       reservation_status_date     str            926",
+        "timestamp": "2026-11-25T19:29:29.662737Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-3bb7-7009-a407-61f8674e923d",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-7db1-88aa-177948e334e8",
+        "created": "2026-11-25T19:29:30.776940Z",
+        "updated": "2026-11-25T19:29:30.776941Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Finished in state Completed()",
+        "timestamp": "2026-11-25T19:29:29.678025Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-3bb7-7009-a407-61f8674e923d",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-7b8c-bbb8-bbc2df323487",
+        "created": "2026-11-25T19:29:30.776942Z",
+        "updated": "2026-11-25T19:29:30.776944Z",
+        "name": "prefect.task_runs",
+        "level": 30,
+        "message": "4 columns have missing values:\n feature  missing_count  missing_pct   dtype\n company         112593       94.307 float64\n   agent          16340       13.686 float64\n country            488        0.409     str\nchildren              4        0.003 float64",
+        "timestamp": "2026-11-25T19:29:29.826969Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-3c4e-76e8-9cbd-b9771373205a",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-7f85-96c4-aa7bf93f2a44",
+        "created": "2026-11-25T19:29:30.776945Z",
+        "updated": "2026-11-25T19:29:30.776946Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Finished in state Completed()",
+        "timestamp": "2026-11-25T19:29:29.842650Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-3c4e-76e8-9cbd-b9771373205a",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-791a-b0d5-eeca1297579e",
+        "created": "2026-11-25T19:29:30.776948Z",
+        "updated": "2026-11-25T19:29:30.776949Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Imputed agent     :  16340 missing -> 0 (meaning 'none')",
+        "timestamp": "2026-11-25T19:29:30.103371Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-3cf3-7771-915b-4d7f6d54b809",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-76e1-be0e-056187723960",
+        "created": "2026-11-25T19:29:30.776950Z",
+        "updated": "2026-11-25T19:29:30.776951Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Imputed company   : 112593 missing -> 0 (meaning 'none')",
+        "timestamp": "2026-11-25T19:29:30.106663Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-3cf3-7771-915b-4d7f6d54b809",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-7e49-9c65-514f20b4601f",
+        "created": "2026-11-25T19:29:30.776953Z",
+        "updated": "2026-11-25T19:29:30.776954Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Imputed children  :      4 missing -> median (0.0)",
+        "timestamp": "2026-11-25T19:29:30.111429Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-3cf3-7771-915b-4d7f6d54b809",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-73c5-abbf-d78cb375dd0e",
+        "created": "2026-11-25T19:29:30.776956Z",
+        "updated": "2026-11-25T19:29:30.776957Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Imputed country   :    488 missing -> mode ('PRT')",
+        "timestamp": "2026-11-25T19:29:30.136640Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-3cf3-7771-915b-4d7f6d54b809",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-79c7-afc0-c12fc16cfc21",
+        "created": "2026-11-25T19:29:30.776958Z",
+        "updated": "2026-11-25T19:29:30.776960Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Missing values remaining after imputation: 0",
+        "timestamp": "2026-11-25T19:29:30.206846Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-3cf3-7771-915b-4d7f6d54b809",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-7b05-a822-780b713ba60f",
+        "created": "2026-11-25T19:29:30.776961Z",
+        "updated": "2026-11-25T19:29:30.776962Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Finished in state Completed()",
+        "timestamp": "2026-11-25T19:29:30.209009Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-3cf3-7771-915b-4d7f6d54b809",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-760a-9338-1f17370e546d",
+        "created": "2026-11-25T19:29:30.776964Z",
+        "updated": "2026-11-25T19:29:30.776965Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Min-Max normalised 17 numeric columns to [0, 1]",
+        "timestamp": "2026-11-25T19:29:30.550413Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-3e61-7a39-bc46-f8e46f65929a",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-7215-9343-a20d26f0b5ac",
+        "created": "2026-11-25T19:29:30.776966Z",
+        "updated": "2026-11-25T19:29:30.776968Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Ranges before scaling:\n                                    min     max\nlead_time                          0.00   737.0\narrival_date_year               2015.00  2017.0\narrival_date_week_number           1.00    53.0\narrival_date_day_of_month          1.00    31.0\nstays_in_weekend_nights            0.00    19.0\nstays_in_week_nights               0.00    50.0\nadults                             0.00    55.0\nchildren                           0.00    10.0\nbabies                             0.00    10.0\nis_repeated_guest                  0.00     1.0\nprevious_cancellations             0.00    26.0\nprevious_bookings_not_canceled     0.00    72.0\nbooking_changes                    0.00    21.0\ndays_in_waiting_list               0.00   391.0\nadr                               -6.38  5400.0\nrequired_car_parking_spaces        0.00     8.0\ntotal_of_special_requests          0.00     5.0",
+        "timestamp": "2026-11-25T19:29:30.553695Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-3e61-7a39-bc46-f8e46f65929a",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4090-7585-b9d4-e36e6767a458",
+        "created": "2026-11-25T19:29:30.776969Z",
+        "updated": "2026-11-25T19:29:30.776970Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "After scaling: min=0.0, max=1.0",
+        "timestamp": "2026-11-25T19:29:30.566096Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-3e61-7a39-bc46-f8e46f65929a",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4877-7434-9895-b60c9dc52cba",
+        "created": "2026-11-25T19:29:32.793130Z",
+        "updated": "2026-11-25T19:29:32.793146Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Saved normalised dataset to outputs/hotel_bookings_normalized.csv",
+        "timestamp": "2026-11-25T19:29:32.516615Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-3e61-7a39-bc46-f8e46f65929a",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4877-72b6-a8e4-ec443f0eed53",
+        "created": "2026-11-25T19:29:32.793148Z",
+        "updated": "2026-11-25T19:29:32.793149Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Finished in state Completed()",
+        "timestamp": "2026-11-25T19:29:32.521178Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-3e61-7a39-bc46-f8e46f65929a",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4877-76f6-a358-0a3bd2021950",
+        "created": "2026-11-25T19:29:32.793151Z",
+        "updated": "2026-11-25T19:29:32.793152Z",
+        "name": "prefect.flow_runs",
+        "level": 20,
+        "message": "----- Stage 1.4: Exploratory data analysis -----",
+        "timestamp": "2026-11-25T19:29:32.521732Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": null,
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4877-7a51-8625-89d7a5a9d624",
+        "created": "2026-11-25T19:29:32.793153Z",
+        "updated": "2026-11-25T19:29:32.793155Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Pearson correlation of numeric features with 'is_canceled':\nlead_time                         0.2931\ntotal_of_special_requests        -0.2347\nrequired_car_parking_spaces      -0.1955\nbooking_changes                  -0.1444\nprevious_cancellations            0.1101\nis_repeated_guest                -0.0848\nadults                            0.0600\nprevious_bookings_not_canceled   -0.0574\ndays_in_waiting_list              0.0542\nadr                               0.0476\nbabies                           -0.0325\nstays_in_week_nights              0.0248\narrival_date_year                 0.0167\narrival_date_week_number          0.0081\narrival_date_day_of_month        -0.0061\nchildren                          0.0050\nstays_in_weekend_nights          -0.0018",
+        "timestamp": "2026-11-25T19:29:32.729235Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-476a-7b86-84ad-1b0a3241197e",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-4877-7e3d-82f2-0d7a3f0ac656",
+        "created": "2026-11-25T19:29:32.793156Z",
+        "updated": "2026-11-25T19:29:32.793158Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Top 10 correlated numeric feature pairs:\narrival_date_year        arrival_date_week_number         -0.5406\nstays_in_weekend_nights  stays_in_week_nights              0.4990\nis_repeated_guest        previous_bookings_not_canceled    0.4181\nchildren                 adr                               0.3249\nis_canceled              lead_time                         0.2931\n                         total_of_special_requests        -0.2347\nadults                   adr                               0.2306\narrival_date_year        adr                               0.1976\nis_canceled              required_car_parking_spaces      -0.1955\nadr                      total_of_special_requests         0.1722",
+        "timestamp": "2026-11-25T19:29:32.734024Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-476a-7b86-84ad-1b0a3241197e",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-505e-7812-8555-7f01328aa2c3",
+        "created": "2026-11-25T19:29:34.816661Z",
+        "updated": "2026-11-25T19:29:34.816677Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Cramer's V of categorical features with 'is_canceled':\ndeposit_type            0.4815\ncountry                 0.3566\nmarket_segment          0.2668\nassigned_room_type      0.2030\ndistribution_channel    0.1771\nhotel                   0.1365\ncustomer_type           0.1364\nreserved_room_type      0.0737\narrival_date_month      0.0702\nmeal                    0.0505",
+        "timestamp": "2026-11-25T19:29:32.884605Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-476a-7b86-84ad-1b0a3241197e",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-505e-7bb9-8f4b-9e6456ebe909",
+        "created": "2026-11-25T19:29:34.816680Z",
+        "updated": "2026-11-25T19:29:34.816681Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Finished in state Completed()",
+        "timestamp": "2026-11-25T19:29:32.911406Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-476a-7b86-84ad-1b0a3241197e",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-505e-7774-bf61-6abc26036d66",
+        "created": "2026-11-25T19:29:34.816683Z",
+        "updated": "2026-11-25T19:29:34.816684Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Binning 'lead_time_bin' - bookings and cancellation rate per bin:\n     bin  bookings  cancellation_rate\n    0-7d     19746             0.0963\n   8-30d     18960             0.2786\n  31-90d     29553             0.3770\n 91-180d     26439             0.4471\n181-365d     21544             0.5545\n   >365d      3148             0.6766",
+        "timestamp": "2026-11-25T19:29:33.026479Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-48f0-7c43-a7db-dbd73268c666",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-505e-7219-a151-3db6e007d794",
+        "created": "2026-11-25T19:29:34.816685Z",
+        "updated": "2026-11-25T19:29:34.816686Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Binning 'adr_bin' - bookings and cancellation rate per bin:\n    bin  bookings  cancellation_rate\n    Low     29870             0.3343\n Medium     29825             0.3692\n   High     30511             0.3917\nPremium     29184             0.3864",
+        "timestamp": "2026-11-25T19:29:33.032604Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-48f0-7c43-a7db-dbd73268c666",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-505e-7a37-9098-b5bbc402d1a4",
+        "created": "2026-11-25T19:29:34.816688Z",
+        "updated": "2026-11-25T19:29:34.816689Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Binning 'stay_length_bin' - bookings and cancellation rate per bin:\n       bin  bookings  cancellation_rate\n 0-1 night     21735             0.2441\n2-3 nights     54719             0.4297\n4-7 nights     37679             0.3590\n >7 nights      5257             0.3574",
+        "timestamp": "2026-11-25T19:29:33.038018Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-48f0-7c43-a7db-dbd73268c666",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-505e-7c9b-8362-26d110732dd9",
+        "created": "2026-11-25T19:29:34.816690Z",
+        "updated": "2026-11-25T19:29:34.816692Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Finished in state Completed()",
+        "timestamp": "2026-11-25T19:29:33.050848Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-48f0-7c43-a7db-dbd73268c666",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-505e-7a13-82df-bdffd874c18c",
+        "created": "2026-11-25T19:29:34.816693Z",
+        "updated": "2026-11-25T19:29:34.816694Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Dropped leakage columns before modelling: ['reservation_status', 'reservation_status_date']",
+        "timestamp": "2026-11-25T19:29:33.160483Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-497b-76d8-9afe-df31c7d7a1d9",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-505e-7e75-b236-9438e111b512",
+        "created": "2026-11-25T19:29:34.816696Z",
+        "updated": "2026-11-25T19:29:34.816697Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Ordinal-encoded arrival_date_month (January=1 ... December=12)",
+        "timestamp": "2026-11-25T19:29:33.168995Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-497b-76d8-9afe-df31c7d7a1d9",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-505e-7199-bd64-d2f6e41627d9",
+        "created": "2026-11-25T19:29:34.816699Z",
+        "updated": "2026-11-25T19:29:34.816700Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Label-encoded  country                (177 categories)",
+        "timestamp": "2026-11-25T19:29:33.237736Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-497b-76d8-9afe-df31c7d7a1d9",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-505e-79c1-aded-0df3b2a40fbe",
+        "created": "2026-11-25T19:29:34.816701Z",
+        "updated": "2026-11-25T19:29:34.816703Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Label-encoded  assigned_room_type     (12 categories)",
+        "timestamp": "2026-11-25T19:29:33.251317Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-497b-76d8-9afe-df31c7d7a1d9",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-505e-751e-8ae6-eadd10892eab",
+        "created": "2026-11-25T19:29:34.816704Z",
+        "updated": "2026-11-25T19:29:34.816705Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "One-hot encoded ['hotel', 'meal', 'market_segment', 'distribution_channel', 'reserved_room_type', 'deposit_type', 'customer_type'] -> 37 new columns",
+        "timestamp": "2026-11-25T19:29:33.334105Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-497b-76d8-9afe-df31c7d7a1d9",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-505e-72de-88d0-1164d5cfc038",
+        "created": "2026-11-25T19:29:34.816707Z",
+        "updated": "2026-11-25T19:29:34.816708Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Encoded dataset shape: 119390 rows x 60 columns (all numeric)",
+        "timestamp": "2026-11-25T19:29:33.335154Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-497b-76d8-9afe-df31c7d7a1d9",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-505e-78a6-921b-26bf59b6d484",
+        "created": "2026-11-25T19:29:34.816710Z",
+        "updated": "2026-11-25T19:29:34.816711Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Finished in state Completed()",
+        "timestamp": "2026-11-25T19:29:33.336867Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-497b-76d8-9afe-df31c7d7a1d9",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-5850-7bdc-aae9-91501d367dbb",
+        "created": "2026-11-25T19:29:36.850474Z",
+        "updated": "2026-11-25T19:29:36.850490Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Random Forest fitted on 30000 rows, 59 features - OOB accuracy: 0.8769",
+        "timestamp": "2026-11-25T19:29:35.667304Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-4a99-7ab5-b2e9-7f9bb305a401",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-5850-7212-b7f2-7f95377d5388",
+        "created": "2026-11-25T19:29:36.850492Z",
+        "updated": "2026-11-25T19:29:36.850494Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Top 15 features by importance:\n                  feature  importance\n                lead_time      0.1093\n                  country      0.1016\n  deposit_type_Non Refund      0.0800\n                      adr      0.0694\n  deposit_type_No Deposit      0.0632\narrival_date_day_of_month      0.0518\ntotal_of_special_requests      0.0510\n arrival_date_week_number      0.0498\n                    agent      0.0423\n     stays_in_week_nights      0.0355\n       arrival_date_month      0.0321\n   previous_cancellations      0.0304\n       assigned_room_type      0.0249\n market_segment_Online TA      0.0229\n  stays_in_weekend_nights      0.0227",
+        "timestamp": "2026-11-25T19:29:35.669500Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-4a99-7ab5-b2e9-7f9bb305a401",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-5850-7f84-a7fd-1a87f113c4c5",
+        "created": "2026-11-25T19:29:36.850496Z",
+        "updated": "2026-11-25T19:29:36.850497Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Finished in state Completed()",
+        "timestamp": "2026-11-25T19:29:35.685789Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-4a99-7ab5-b2e9-7f9bb305a401",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-5850-76d7-aab5-6e30b387bafb",
+        "created": "2026-11-25T19:29:36.850499Z",
+        "updated": "2026-11-25T19:29:36.850500Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Saved plot: outputs/plots/01_univariate_histograms.png",
+        "timestamp": "2026-11-25T19:29:36.132259Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-53c6-702a-b7b8-cf76f60e0e1e",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-5850-7129-98d2-726968f05d68",
+        "created": "2026-11-25T19:29:36.850502Z",
+        "updated": "2026-11-25T19:29:36.850503Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Saved plot: outputs/plots/02_univariate_counts.png",
+        "timestamp": "2026-11-25T19:29:36.335221Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-53c6-702a-b7b8-cf76f60e0e1e",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-5e29-73cd-986d-3825550b4fdd",
+        "created": "2026-11-25T19:29:38.349156Z",
+        "updated": "2026-11-25T19:29:38.349175Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Saved plot: outputs/plots/03_univariate_boxplots.png",
+        "timestamp": "2026-11-25T19:29:36.946692Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-53c6-702a-b7b8-cf76f60e0e1e",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-5e29-7157-987b-079839c0ff82",
+        "created": "2026-11-25T19:29:38.349178Z",
+        "updated": "2026-11-25T19:29:38.349180Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Saved plot: outputs/plots/04_bivariate_correlation_heatmap.png",
+        "timestamp": "2026-11-25T19:29:37.367568Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-53c6-702a-b7b8-cf76f60e0e1e",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-5e2a-7b68-9c6b-08e5ce6c19d5",
+        "created": "2026-11-25T19:29:38.349182Z",
+        "updated": "2026-11-25T19:29:38.349184Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Saved plot: outputs/plots/05_bivariate_leadtime_deposit.png",
+        "timestamp": "2026-11-25T19:29:37.589702Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-53c6-702a-b7b8-cf76f60e0e1e",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-5e2a-71bf-b602-f8ec0d76a304",
+        "created": "2026-11-25T19:29:38.349186Z",
+        "updated": "2026-11-25T19:29:38.349188Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Saved plot: outputs/plots/06_bivariate_bins_segments.png",
+        "timestamp": "2026-11-25T19:29:37.723623Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-53c6-702a-b7b8-cf76f60e0e1e",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-5e2a-70c0-9017-3535356c3345",
+        "created": "2026-11-25T19:29:38.349191Z",
+        "updated": "2026-11-25T19:29:38.349193Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Saved plot: outputs/plots/07_bivariate_scatter.png",
+        "timestamp": "2026-11-25T19:29:37.933067Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-53c6-702a-b7b8-cf76f60e0e1e",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-5e2a-7283-bf8e-a70d3c06a1ee",
+        "created": "2026-11-25T19:29:38.349195Z",
+        "updated": "2026-11-25T19:29:38.349198Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Saved plot: outputs/plots/08_feature_importance.png",
+        "timestamp": "2026-11-25T19:29:38.043413Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-53c6-702a-b7b8-cf76f60e0e1e",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-5e2a-74ee-995a-c55e882897ea",
+        "created": "2026-11-25T19:29:38.349201Z",
+        "updated": "2026-11-25T19:29:38.349203Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Generated 8 plots (3 univariate, 4 bivariate, 1 feature importance)",
+        "timestamp": "2026-11-25T19:29:38.044687Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-53c6-702a-b7b8-cf76f60e0e1e",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-5e2a-70a7-a46a-c12edc25e703",
+        "created": "2026-11-25T19:29:38.349205Z",
+        "updated": "2026-11-25T19:29:38.349207Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Finished in state Completed()",
+        "timestamp": "2026-11-25T19:29:38.047139Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-53c6-702a-b7b8-cf76f60e0e1e",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-5e2a-755a-beb2-71f6ec3cfadd",
+        "created": "2026-11-25T19:29:38.349210Z",
+        "updated": "2026-11-25T19:29:38.349212Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Published run report artifact 'pipeline-run-report'",
+        "timestamp": "2026-11-25T19:29:38.243934Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-5d00-7a4e-bea9-18c5a2c14492",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-5e2a-7e1c-a871-0027d29fc5e2",
+        "created": "2026-11-25T19:29:38.349214Z",
+        "updated": "2026-11-25T19:29:38.349217Z",
+        "name": "prefect.task_runs",
+        "level": 20,
+        "message": "Finished in state Completed()",
+        "timestamp": "2026-11-25T19:29:38.246832Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-5d00-7a4e-bea9-18c5a2c14492",
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-5e2a-7943-8f64-e9b7dd14056d",
+        "created": "2026-11-25T19:29:38.349219Z",
+        "updated": "2026-11-25T19:29:38.349221Z",
+        "name": "prefect.flow_runs",
+        "level": 20,
+        "message": "===== Pipeline finished in 9.3 s =====",
+        "timestamp": "2026-11-25T19:29:38.247580Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": null,
+        "worker_id": null
+      },
+      {
+        "id": "01a2142f-5e2a-76b2-af33-4d69a66bb9fc",
+        "created": "2026-11-25T19:29:38.349223Z",
+        "updated": "2026-11-25T19:29:38.349226Z",
+        "name": "prefect.flow_runs",
+        "level": 20,
+        "message": "Finished in state Completed()",
+        "timestamp": "2026-11-25T19:29:38.338111Z",
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": null,
+        "worker_id": null
+      }
+    ]
+  },
+  "7. Latest artifacts": {
+    "request": {
+      "method": "POST",
+      "url": "http://127.0.0.1:4200/api/artifacts/latest/filter",
+      "body": {
+        "limit": 20
+      }
+    },
+    "status_code": 200,
+    "response": [
+      {
+        "id": "dbfeceb4-fe96-47ad-b789-76eb019b1348",
+        "created": "2026-11-25T19:27:18.111602Z",
+        "updated": "2026-11-25T19:29:35.675309Z",
+        "key": "feature-importance",
+        "latest_id": "9c0258ba-c958-4bd1-8fde-73417e58ac19",
+        "type": "table",
+        "description": "Top 15 Random Forest feature importances (OOB accuracy 0.8769)",
+        "data": "[{\"feature\": \"lead_time\", \"importance\": 0.1093}, {\"feature\": \"country\", \"importance\": 0.1016}, {\"feature\": \"deposit_type_Non Refund\", \"importance\": 0.08}, {\"feature\": \"adr\", \"importance\": 0.0694}, {\"feature\": \"deposit_type_No Deposit\", \"importance\": 0.0632}, {\"feature\": \"arrival_date_day_of_month\", \"importance\": 0.0518}, {\"feature\": \"total_of_special_requests\", \"importance\": 0.051}, {\"feature\": \"arrival_date_week_number\", \"importance\": 0.0498}, {\"feature\": \"agent\", \"importance\": 0.0423}, {\"feature\": \"stays_in_week_nights\", \"importance\": 0.0355}, {\"feature\": \"arrival_date_month\", \"importance\": 0.0321}, {\"feature\": \"previous_cancellations\", \"importance\": 0.0304}, {\"feature\": \"assigned_room_type\", \"importance\": 0.0249}, {\"feature\": \"market_segment_Online TA\", \"importance\": 0.0229}, {\"feature\": \"stays_in_weekend_nights\", \"importance\": 0.0227}]",
+        "metadata_": null,
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-4a99-7ab5-b2e9-7f9bb305a401"
+      },
+      {
+        "id": "d3a24d13-f156-48ad-9526-14c22afd4190",
+        "created": "2026-11-25T19:27:13.214868Z",
+        "updated": "2026-11-25T19:31:29.733195Z",
+        "key": "missing-values",
+        "latest_id": "0d66828d-39da-4ebd-88a9-1a616f58e5bd",
+        "type": "table",
+        "description": "Columns with missing values (before imputation)",
+        "data": "[{\"feature\": \"company\", \"missing_count\": 112593.0, \"missing_pct\": 94.307, \"dtype\": \"float64\"}, {\"feature\": \"agent\", \"missing_count\": 16340.0, \"missing_pct\": 13.686, \"dtype\": \"float64\"}, {\"feature\": \"country\", \"missing_count\": 488.0, \"missing_pct\": 0.409, \"dtype\": \"str\"}, {\"feature\": \"children\", \"missing_count\": 4.0, \"missing_pct\": 0.003, \"dtype\": \"float64\"}]",
+        "metadata_": null,
+        "flow_run_id": "01a2142d-6a82-7753-b8a9-69fb120c9407",
+        "task_run_id": "01a21431-10c0-7cf3-b290-c047f460b4c1"
+      },
+      {
+        "id": "ca910e14-6cdd-4977-9795-e609d906dbfc",
+        "created": "2026-11-25T19:27:15.951909Z",
+        "updated": "2026-11-25T19:31:33.581236Z",
+        "key": "binning-lead-time",
+        "latest_id": "62ce352e-4a79-4359-a102-98a2e3732d20",
+        "type": "table",
+        "description": "Cancellation rate by lead-time bin",
+        "data": "[{\"bin\": \"0-7d\", \"bookings\": 19746.0, \"cancellation_rate\": 0.0963}, {\"bin\": \"8-30d\", \"bookings\": 18960.0, \"cancellation_rate\": 0.2786}, {\"bin\": \"31-90d\", \"bookings\": 29553.0, \"cancellation_rate\": 0.377}, {\"bin\": \"91-180d\", \"bookings\": 26439.0, \"cancellation_rate\": 0.4471}, {\"bin\": \"181-365d\", \"bookings\": 21544.0, \"cancellation_rate\": 0.5545}, {\"bin\": \">365d\", \"bookings\": 3148.0, \"cancellation_rate\": 0.6766}]",
+        "metadata_": null,
+        "flow_run_id": "01a2142d-6a82-7753-b8a9-69fb120c9407",
+        "task_run_id": "01a21431-1ea8-7145-b0bd-e8e6f9b5c504"
+      },
+      {
+        "id": "93a76684-062c-44b6-9836-f4b39bb1fde8",
+        "created": "2026-11-25T19:27:13.072059Z",
+        "updated": "2026-11-25T19:31:29.590373Z",
+        "key": "data-types",
+        "latest_id": "8ce63823-fa69-4b30-8504-8d380c9a2d60",
+        "type": "table",
+        "description": "Column data types",
+        "data": "[{\"feature\": \"hotel\", \"dtype\": \"str\", \"unique_values\": 2.0}, {\"feature\": \"is_canceled\", \"dtype\": \"int64\", \"unique_values\": 2.0}, {\"feature\": \"lead_time\", \"dtype\": \"int64\", \"unique_values\": 479.0}, {\"feature\": \"arrival_date_year\", \"dtype\": \"int64\", \"unique_values\": 3.0}, {\"feature\": \"arrival_date_month\", \"dtype\": \"str\", \"unique_values\": 12.0}, {\"feature\": \"arrival_date_week_number\", \"dtype\": \"int64\", \"unique_values\": 53.0}, {\"feature\": \"arrival_date_day_of_month\", \"dtype\": \"int64\", \"unique_values\": 31.0}, {\"feature\": \"stays_in_weekend_nights\", \"dtype\": \"int64\", \"unique_values\": 17.0}, {\"feature\": \"stays_in_week_nights\", \"dtype\": \"int64\", \"unique_values\": 35.0}, {\"feature\": \"adults\", \"dtype\": \"int64\", \"unique_values\": 14.0}, {\"feature\": \"children\", \"dtype\": \"float64\", \"unique_values\": 5.0}, {\"feature\": \"babies\", \"dtype\": \"int64\", \"unique_values\": 5.0}, {\"feature\": \"meal\", \"dtype\": \"str\", \"unique_values\": 5.0}, {\"feature\": \"country\", \"dtype\": \"str\", \"unique_values\": 177.0}, {\"feature\": \"market_segment\", \"dtype\": \"str\", \"unique_values\": 8.0}, {\"feature\": \"distribution_channel\", \"dtype\": \"str\", \"unique_values\": 5.0}, {\"feature\": \"is_repeated_guest\", \"dtype\": \"int64\", \"unique_values\": 2.0}, {\"feature\": \"previous_cancellations\", \"dtype\": \"int64\", \"unique_values\": 15.0}, {\"feature\": \"previous_bookings_not_canceled\", \"dtype\": \"int64\", \"unique_values\": 73.0}, {\"feature\": \"reserved_room_type\", \"dtype\": \"str\", \"unique_values\": 10.0}, {\"feature\": \"assigned_room_type\", \"dtype\": \"str\", \"unique_values\": 12.0}, {\"feature\": \"booking_changes\", \"dtype\": \"int64\", \"unique_values\": 21.0}, {\"feature\": \"deposit_type\", \"dtype\": \"str\", \"unique_values\": 3.0}, {\"feature\": \"agent\", \"dtype\": \"float64\", \"unique_values\": 333.0}, {\"feature\": \"company\", \"dtype\": \"float64\", \"unique_values\": 352.0}, {\"feature\": \"days_in_waiting_list\", \"dtype\": \"int64\", \"unique_values\": 128.0}, {\"feature\": \"customer_type\", \"dtype\": \"str\", \"unique_values\": 4.0}, {\"feature\": \"adr\", \"dtype\": \"float64\", \"unique_values\": 8879.0}, {\"feature\": \"required_car_parking_spaces\", \"dtype\": \"int64\", \"unique_values\": 5.0}, {\"feature\": \"total_of_special_requests\", \"dtype\": \"int64\", \"unique_values\": 6.0}, {\"feature\": \"reservation_status\", \"dtype\": \"str\", \"unique_values\": 3.0}, {\"feature\": \"reservation_status_date\", \"dtype\": \"str\", \"unique_values\": 926.0}]",
+        "metadata_": null,
+        "flow_run_id": "01a2142d-6a82-7753-b8a9-69fb120c9407",
+        "task_run_id": "01a21431-1020-7802-be00-bb0b4ca3345d"
+      },
+      {
+        "id": "8eacf210-8972-4797-99f6-08c4a4b724cd",
+        "created": "2026-11-25T19:27:12.910760Z",
+        "updated": "2026-11-25T19:31:29.429533Z",
+        "key": "summary-statistics",
+        "latest_id": "2446a9a4-e224-45d9-874a-d245a9ec7219",
+        "type": "table",
+        "description": "Summary statistics of numeric columns (raw data)",
+        "data": "[{\"feature\": \"is_canceled\", \"count\": 119390.0, \"mean\": 0.37, \"std\": 0.48, \"min\": 0.0, \"25%\": 0.0, \"50%\": 0.0, \"75%\": 1.0, \"max\": 1.0}, {\"feature\": \"lead_time\", \"count\": 119390.0, \"mean\": 104.01, \"std\": 106.86, \"min\": 0.0, \"25%\": 18.0, \"50%\": 69.0, \"75%\": 160.0, \"max\": 737.0}, {\"feature\": \"arrival_date_year\", \"count\": 119390.0, \"mean\": 2016.16, \"std\": 0.71, \"min\": 2015.0, \"25%\": 2016.0, \"50%\": 2016.0, \"75%\": 2017.0, \"max\": 2017.0}, {\"feature\": \"arrival_date_week_number\", \"count\": 119390.0, \"mean\": 27.17, \"std\": 13.61, \"min\": 1.0, \"25%\": 16.0, \"50%\": 28.0, \"75%\": 38.0, \"max\": 53.0}, {\"feature\": \"arrival_date_day_of_month\", \"count\": 119390.0, \"mean\": 15.8, \"std\": 8.78, \"min\": 1.0, \"25%\": 8.0, \"50%\": 16.0, \"75%\": 23.0, \"max\": 31.0}, {\"feature\": \"stays_in_weekend_nights\", \"count\": 119390.0, \"mean\": 0.93, \"std\": 1.0, \"min\": 0.0, \"25%\": 0.0, \"50%\": 1.0, \"75%\": 2.0, \"max\": 19.0}, {\"feature\": \"stays_in_week_nights\", \"count\": 119390.0, \"mean\": 2.5, \"std\": 1.91, \"min\": 0.0, \"25%\": 1.0, \"50%\": 2.0, \"75%\": 3.0, \"max\": 50.0}, {\"feature\": \"adults\", \"count\": 119390.0, \"mean\": 1.86, \"std\": 0.58, \"min\": 0.0, \"25%\": 2.0, \"50%\": 2.0, \"75%\": 2.0, \"max\": 55.0}, {\"feature\": \"children\", \"count\": 119386.0, \"mean\": 0.1, \"std\": 0.4, \"min\": 0.0, \"25%\": 0.0, \"50%\": 0.0, \"75%\": 0.0, \"max\": 10.0}, {\"feature\": \"babies\", \"count\": 119390.0, \"mean\": 0.01, \"std\": 0.1, \"min\": 0.0, \"25%\": 0.0, \"50%\": 0.0, \"75%\": 0.0, \"max\": 10.0}, {\"feature\": \"is_repeated_guest\", \"count\": 119390.0, \"mean\": 0.03, \"std\": 0.18, \"min\": 0.0, \"25%\": 0.0, \"50%\": 0.0, \"75%\": 0.0, \"max\": 1.0}, {\"feature\": \"previous_cancellations\", \"count\": 119390.0, \"mean\": 0.09, \"std\": 0.84, \"min\": 0.0, \"25%\": 0.0, \"50%\": 0.0, \"75%\": 0.0, \"max\": 26.0}, {\"feature\": \"previous_bookings_not_canceled\", \"count\": 119390.0, \"mean\": 0.14, \"std\": 1.5, \"min\": 0.0, \"25%\": 0.0, \"50%\": 0.0, \"75%\": 0.0, \"max\": 72.0}, {\"feature\": \"booking_changes\", \"count\": 119390.0, \"mean\": 0.22, \"std\": 0.65, \"min\": 0.0, \"25%\": 0.0, \"50%\": 0.0, \"75%\": 0.0, \"max\": 21.0}, {\"feature\": \"agent\", \"count\": 103050.0, \"mean\": 86.69, \"std\": 110.77, \"min\": 1.0, \"25%\": 9.0, \"50%\": 14.0, \"75%\": 229.0, \"max\": 535.0}, {\"feature\": \"company\", \"count\": 6797.0, \"mean\": 189.27, \"std\": 131.66, \"min\": 6.0, \"25%\": 62.0, \"50%\": 179.0, \"75%\": 270.0, \"max\": 543.0}, {\"feature\": \"days_in_waiting_list\", \"count\": 119390.0, \"mean\": 2.32, \"std\": 17.59, \"min\": 0.0, \"25%\": 0.0, \"50%\": 0.0, \"75%\": 0.0, \"max\": 391.0}, {\"feature\": \"adr\", \"count\": 119390.0, \"mean\": 101.83, \"std\": 50.54, \"min\": -6.38, \"25%\": 69.29, \"50%\": 94.58, \"75%\": 126.0, \"max\": 5400.0}, {\"feature\": \"required_car_parking_spaces\", \"count\": 119390.0, \"mean\": 0.06, \"std\": 0.25, \"min\": 0.0, \"25%\": 0.0, \"50%\": 0.0, \"75%\": 0.0, \"max\": 8.0}, {\"feature\": \"total_of_special_requests\", \"count\": 119390.0, \"mean\": 0.57, \"std\": 0.79, \"min\": 0.0, \"25%\": 0.0, \"50%\": 0.0, \"75%\": 1.0, \"max\": 5.0}]",
+        "metadata_": null,
+        "flow_run_id": "01a2142d-6a82-7753-b8a9-69fb120c9407",
+        "task_run_id": "01a21431-0f06-789a-add7-7dcc6b100762"
+      },
+      {
+        "id": "77b121e2-308c-4d41-80e7-b99175c139e8",
+        "created": "2026-11-25T19:27:15.786160Z",
+        "updated": "2026-11-25T19:31:33.079603Z",
+        "key": "correlation-with-target",
+        "latest_id": "a47fe5e1-ebfd-4fd9-8737-dbb30c1d1a2e",
+        "type": "table",
+        "description": "Pearson correlation of numeric features with is_canceled",
+        "data": "[{\"feature\": \"lead_time\", \"pearson_r\": 0.2931}, {\"feature\": \"total_of_special_requests\", \"pearson_r\": -0.2347}, {\"feature\": \"required_car_parking_spaces\", \"pearson_r\": -0.1955}, {\"feature\": \"booking_changes\", \"pearson_r\": -0.1444}, {\"feature\": \"previous_cancellations\", \"pearson_r\": 0.1101}, {\"feature\": \"is_repeated_guest\", \"pearson_r\": -0.0848}, {\"feature\": \"adults\", \"pearson_r\": 0.06}, {\"feature\": \"previous_bookings_not_canceled\", \"pearson_r\": -0.0574}, {\"feature\": \"days_in_waiting_list\", \"pearson_r\": 0.0542}, {\"feature\": \"adr\", \"pearson_r\": 0.0476}, {\"feature\": \"babies\", \"pearson_r\": -0.0325}, {\"feature\": \"stays_in_week_nights\", \"pearson_r\": 0.0248}, {\"feature\": \"arrival_date_year\", \"pearson_r\": 0.0167}, {\"feature\": \"arrival_date_week_number\", \"pearson_r\": 0.0081}, {\"feature\": \"arrival_date_day_of_month\", \"pearson_r\": -0.0061}, {\"feature\": \"children\", \"pearson_r\": 0.005}, {\"feature\": \"stays_in_weekend_nights\", \"pearson_r\": -0.0018}]",
+        "metadata_": null,
+        "flow_run_id": "01a2142d-6a82-7753-b8a9-69fb120c9407",
+        "task_run_id": "01a21431-1bec-7842-b158-6abd22b4fcd5"
+      },
+      {
+        "id": "6e30a526-2e53-4f31-9862-5e74b5778749",
+        "created": "2026-11-25T19:27:15.799220Z",
+        "updated": "2026-11-25T19:31:33.112787Z",
+        "key": "categorical-association",
+        "latest_id": "0aa10f7d-73f1-4de9-a08a-a080c03ba96a",
+        "type": "table",
+        "description": "Cramer's V between categorical features and is_canceled",
+        "data": "[{\"feature\": \"deposit_type\", \"cramers_v\": 0.4815}, {\"feature\": \"country\", \"cramers_v\": 0.3566}, {\"feature\": \"market_segment\", \"cramers_v\": 0.2668}, {\"feature\": \"assigned_room_type\", \"cramers_v\": 0.203}, {\"feature\": \"distribution_channel\", \"cramers_v\": 0.1771}, {\"feature\": \"hotel\", \"cramers_v\": 0.1365}, {\"feature\": \"customer_type\", \"cramers_v\": 0.1364}, {\"feature\": \"reserved_room_type\", \"cramers_v\": 0.0737}, {\"feature\": \"arrival_date_month\", \"cramers_v\": 0.0702}, {\"feature\": \"meal\", \"cramers_v\": 0.0505}]",
+        "metadata_": null,
+        "flow_run_id": "01a2142d-6a82-7753-b8a9-69fb120c9407",
+        "task_run_id": "01a21431-1bec-7842-b158-6abd22b4fcd5"
+      },
+      {
+        "id": "36fa1b51-59ba-4610-98fa-1f4c19931068",
+        "created": "2026-11-25T19:27:20.889975Z",
+        "updated": "2026-11-25T19:29:38.236515Z",
+        "key": "pipeline-run-report",
+        "latest_id": "201cdd64-231f-4aa2-99ac-ea13bad1075c",
+        "type": "markdown",
+        "description": "Summary of the latest pipeline run",
+        "data": "# Hotel Booking Cancellation - pipeline run report\n\n| Metric | Value |\n|---|---|\n| Rows ingested | 119,390 |\n| Columns | 32 |\n| Cancellation rate | 37.04% |\n| Columns with missing values | 4 |\n| Missing cells imputed | 129,425 |\n| Random Forest OOB accuracy | 0.8769 |\n| Plots generated | 8 |\n| Pipeline duration | 9.3 s |\n\n## Strongest numeric correlations with `is_canceled`\n|                             |   pearson_r |\n|:----------------------------|------------:|\n| lead_time                   |      0.2931 |\n| total_of_special_requests   |     -0.2347 |\n| required_car_parking_spaces |     -0.1955 |\n| booking_changes             |     -0.1444 |\n| previous_cancellations      |      0.1101 |\n\n## Strongest categorical associations (Cramer's V)\n|                      |   cramers_v |\n|:---------------------|------------:|\n| deposit_type         |      0.4815 |\n| country              |      0.3566 |\n| market_segment       |      0.2668 |\n| assigned_room_type   |      0.203  |\n| distribution_channel |      0.1771 |\n\n## Cancellation rate by lead-time bin\n| bin      |   bookings |   cancellation_rate |\n|:---------|-----------:|--------------------:|\n| 0-7d     |      19746 |              0.0963 |\n| 8-30d    |      18960 |              0.2786 |\n| 31-90d   |      29553 |              0.377  |\n| 91-180d  |      26439 |              0.4471 |\n| 181-365d |      21544 |              0.5545 |\n| >365d    |       3148 |              0.6766 |\n\n## Top 10 features (Random Forest)\n| feature                   |   importance |\n|:--------------------------|-------------:|\n| lead_time                 |       0.1093 |\n| country                   |       0.1016 |\n| deposit_type_Non Refund   |       0.08   |\n| adr                       |       0.0694 |\n| deposit_type_No Deposit   |       0.0632 |\n| arrival_date_day_of_month |       0.0518 |\n| total_of_special_requests |       0.051  |\n| arrival_date_week_number  |       0.0498 |\n| agent                     |       0.0423 |\n| stays_in_week_nights      |       0.0355 |\n",
+        "metadata_": null,
+        "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+        "task_run_id": "01a2142f-5d00-7a4e-bea9-18c5a2c14492"
+      }
+    ]
+  },
+  "8. GET flow by id": {
+    "request": {
+      "method": "GET",
+      "url": "http://127.0.0.1:4200/api/flows/9e99f291-df68-451f-810d-3e4b18b8c980",
+      "body": null
+    },
+    "status_code": 200,
+    "response": {
+      "id": "9e99f291-df68-451f-810d-3e4b18b8c980",
+      "created": "2026-11-25T19:27:12.319224Z",
+      "updated": "2026-11-25T19:27:12.319234Z",
+      "name": "hotel-booking-data-pipeline",
+      "tags": [],
+      "labels": {}
+    }
+  },
+  "9. GET deployment by id": {
+    "request": {
+      "method": "GET",
+      "url": "http://127.0.0.1:4200/api/deployments/8fc68784-f6f8-4dbe-8034-181dbe624846",
+      "body": null
+    },
+    "status_code": 200,
+    "response": {
+      "id": "8fc68784-f6f8-4dbe-8034-181dbe624846",
+      "created": "2026-11-25T19:27:28.931516Z",
+      "updated": "2026-11-25T19:27:28.926441Z",
+      "name": "hotel-eda-every-2-min",
+      "version": "34ea2d2e37bf9afc2423c95b6b3b2838",
+      "description": "Pre-processing + EDA on the hotel booking dataset, every 2 minutes",
+      "flow_id": "9e99f291-df68-451f-810d-3e4b18b8c980",
+      "paused": false,
+      "schedules": [
+        {
+          "id": "d1fd2547-9e3e-4faf-9df5-c389f242804d",
+          "created": "2026-11-25T19:27:28.949327Z",
+          "updated": "2026-11-25T19:27:28.949364Z",
+          "deployment_id": "8fc68784-f6f8-4dbe-8034-181dbe624846",
+          "schedule": {
+            "interval": 120.0,
+            "anchor_date": "2026-11-25T19:27:28.922772Z",
+            "timezone": "UTC"
+          },
+          "active": true,
+          "max_scheduled_runs": null,
+          "parameters": {},
+          "slug": null
+        }
+      ],
+      "concurrency_limit": null,
+      "global_concurrency_limit": null,
+      "concurrency_options": null,
+      "job_variables": {},
+      "parameters": {},
+      "tags": [
+        "assignment-1",
+        "dataops"
+      ],
+      "labels": {
+        "prefect.flow.id": "9e99f291-df68-451f-810d-3e4b18b8c980"
+      },
+      "work_queue_name": null,
+      "work_queue_id": null,
+      "last_polled": "2026-11-25T19:31:30.484885Z",
+      "parameter_openapi_schema": {
+        "title": "Parameters",
+        "type": "object",
+        "properties": {}
+      },
+      "path": ".",
+      "pull_steps": [],
+      "entrypoint": "pipeline.py:hotel_booking_pipeline",
+      "storage_document_id": null,
+      "infrastructure_document_id": null,
+      "created_by": null,
+      "updated_by": null,
+      "work_pool_name": null,
+      "status": "READY",
+      "enforce_parameter_schema": true
+    }
+  },
+  "10. GET flow run by id": {
+    "request": {
+      "method": "GET",
+      "url": "http://127.0.0.1:4200/api/flow_runs/01a2142d-6a82-796f-bc53-28304a158a8a",
+      "body": null
+    },
+    "status_code": 200,
+    "response": {
+      "id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+      "created": "2026-11-25T19:27:30.441461Z",
+      "updated": "2026-11-25T19:29:38.272000Z",
+      "name": "classic-cobra",
+      "flow_id": "9e99f291-df68-451f-810d-3e4b18b8c980",
+      "state_id": "01a2142f-5dda-7c40-b9e7-3232c78e77e7",
+      "deployment_id": "8fc68784-f6f8-4dbe-8034-181dbe624846",
+      "deployment_version": "34ea2d2e37bf9afc2423c95b6b3b2838",
+      "work_queue_id": null,
+      "work_queue_name": null,
+      "flow_version": "34ea2d2e37bf9afc2423c95b6b3b2838",
+      "parameters": {},
+      "idempotency_key": "scheduled 8fc68784-f6f8-4dbe-8034-181dbe624846 d1fd2547-9e3e-4faf-9df5-c389f242804d 2026-11-25 19:29:28.922772+00:00",
+      "context": {},
+      "empirical_policy": {
+        "max_retries": 0,
+        "retry_delay_seconds": 0.0,
+        "retries": 0,
+        "retry_delay": 0,
+        "pause_keys": [],
+        "resuming": false,
+        "retry_type": null
+      },
+      "tags": [
+        "auto-scheduled",
+        "assignment-1",
+        "dataops"
+      ],
+      "labels": {
+        "prefect.flow.id": "9e99f291-df68-451f-810d-3e4b18b8c980",
+        "prefect.deployment.id": "8fc68784-f6f8-4dbe-8034-181dbe624846"
+      },
+      "parent_task_run_id": null,
+      "state_type": "COMPLETED",
+      "state_name": "Completed",
+      "run_count": 1,
+      "expected_start_time": "2026-11-25T19:29:28.922772Z",
+      "next_scheduled_start_time": null,
+      "start_time": "2026-11-25T19:29:28.708249Z",
+      "end_time": "2026-11-25T19:29:38.266431Z",
+      "total_run_time": 9.558182,
+      "estimated_run_time": 9.558182,
+      "estimated_start_time_delta": 0.0,
+      "auto_scheduled": true,
+      "infrastructure_document_id": null,
+      "infrastructure_pid": null,
+      "created_by": {
+        "id": "d1fd2547-9e3e-4faf-9df5-c389f242804d",
+        "type": "SCHEDULE",
+        "display_value": "IntervalSchedule"
+      },
+      "work_pool_id": null,
+      "work_pool_name": null,
+      "state": {
+        "id": "01a2142f-5dda-7c40-b9e7-3232c78e77e7",
+        "type": "COMPLETED",
+        "name": "Completed",
+        "timestamp": "2026-11-25T19:29:38.266431Z",
+        "message": null,
+        "data": null,
+        "state_details": {
+          "flow_run_id": "01a2142d-6a82-796f-bc53-28304a158a8a",
+          "task_run_id": null,
+          "child_flow_run_id": null,
+          "scheduled_time": null,
+          "cache_key": null,
+          "cache_expiration": null,
+          "deferred": null,
+          "untrackable_result": true,
+          "pause_timeout": null,
+          "pause_reschedule": false,
+          "pause_key": null,
+          "run_input_keyset": null,
+          "refresh_cache": null,
+          "retriable": null,
+          "transition_id": "e472e770-cf0f-496b-bab1-a76662874305",
+          "task_parameters_id": null,
+          "traceparent": null,
+          "deployment_concurrency_lease_id": null
+        }
+      },
+      "job_variables": {}
+    }
+  },
+  "11. Unknown flow id (expect 404)": {
+    "request": {
+      "method": "GET",
+      "url": "http://127.0.0.1:4200/api/flows/cdab5b73-8739-4c73-b1d2-0d5226722f0e",
+      "body": null
+    },
+    "status_code": 404,
+    "response": {
+      "detail": "Flow not found"
+    }
+  },
+  "12. Invalid body (expect 422)": {
+    "request": {
+      "method": "POST",
+      "url": "http://127.0.0.1:4200/api/flows/filter",
+      "body": {
+        "limit": "not-a-number"
+      }
+    },
+    "status_code": 422,
+    "response": {
+      "exception_message": "Invalid request received.",
+      "exception_detail": [
+        {
+          "type": "int_parsing",
+          "loc": [
+            "body",
+            "limit"
+          ],
+          "msg": "Input should be a valid integer, unable to parse string as an integer",
+          "input": "not-a-number"
+        }
+      ],
+      "request_body": {
+        "limit": "not-a-number"
+      }
+    }
+  }
+}
