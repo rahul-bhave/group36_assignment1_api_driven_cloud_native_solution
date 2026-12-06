@@ -83,16 +83,6 @@ request/response to `outputs/api_responses.json`.
 | 12 | Invalid request body | `POST /flows/filter` | 422 |
 | 13 | No API key (Cloud only) | `GET /flows/{id}` | 401 |
 
-### Postman
-
-1. Import `postman_collection.json`.
-2. In the collection's **Variables** tab set
-   - `base_url` = output of `prefect config view` → `PREFECT_API_URL`
-     (looks like `https://api.prefect.cloud/api/accounts/<account-id>/workspaces/<workspace-id>`)
-   - `api_key` = an API key from Prefect Cloud → profile icon → **API Keys** → Create
-3. Run requests 1, 2, 3 in order — they store `flow_id`, `deployment_id`, `flow_run_id` automatically —
-   then the rest. Each request has a status-code test, so the **Test Results** tab shows PASS.
-
 ## What the pipeline does
 
 **Pre-processing (1.3)**
@@ -117,24 +107,3 @@ request/response to `outputs/api_responses.json`.
 - Deposit type is the strongest categorical signal (Cramér's V = 0.48), followed by country (0.36) and market segment (0.27).
 - Special requests (r = −0.23) and a requested parking space (r = −0.20) go with lower cancellation.
 - Random Forest out-of-bag accuracy: 0.877. Top features: lead time, country, deposit type, ADR.
-
-## Report outline (for `<groupid>.docx`)
-
-1. Title page — course, assignment, group id, member names and BITS IDs
-2. Business problem and dataset (text above)
-3. Architecture — laptop runs `pipeline.py` (flow + scheduler polling) → Prefect Cloud stores runs, logs, artifacts → REST API → Python client / Postman
-4. Pre-processing — code snippets + screenshot of each task's log in Prefect Cloud
-5. EDA — the 8 plots from `outputs/plots/` with one or two lines of interpretation each
-6. DataOps — screenshots: deployment page with the 2-minute schedule, runs list showing runs 2 minutes apart, a flow-run graph, the logs tab, the artifacts page
-7. API access — `api_client.py` output, and for each Postman request a screenshot showing URL, body, status code and response
-8. Contribution of each group member
-9. Link to the demo video
-
-## Video checklist
-
-1. Show the dataset on Kaggle and state the business problem.
-2. Walk through `pipeline.py` briefly (tasks → flow → `serve(interval=120)`).
-3. Run `python pipeline.py`; show the terminal picking up a scheduled run.
-4. Prefect Cloud: deployment and schedule, runs list (2 minutes apart), one run's task graph and logs, artifacts.
-5. Open two or three plots from `outputs/plots/`.
-6. Run `python api_client.py`, then the Postman collection with status codes and test results.
